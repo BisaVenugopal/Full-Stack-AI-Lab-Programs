@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fake News Detector</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #000428, #004e92);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    width: 520px;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    animation: fadeIn 1s ease;
+}
+
+h2 {
+    text-align: center;
+}
+
+textarea {
+    width: 100%;
+    height: 140px;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    resize: none;
+}
+
+button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    background: #004e92;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #000428;
+}
+
+#result {
+    margin-top: 20px;
+    padding: 14px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 8px;
+    text-align: center;
+    display: none;
+}
+
+.fake {
+    background: #fee2e2;
+    color: #b91c1c;
+    animation: shake 0.4s;
+}
+
+.real {
+    background: #dcfce7;
+    color: #166534;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Fake News Detection System</h2>
+    <p>Paste a news article below to verify authenticity</p>
+
+    <textarea id="newsText" placeholder="Enter news content here..."></textarea>
+
+    <button onclick="detectFakeNews()">Check News</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function detectFakeNews() {
+    let news = document.getElementById("newsText").value;
+    let resultDiv = document.getElementById("result");
+
+    fetch("http://127.0.0.1:5000/detect", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ news: news })
+    })
+    .then(res => res.json())
+    .then(data => {
+        resultDiv.style.display = "block";
+
+        if (data.result === "fake") {
+            resultDiv.className = "fake";
+            resultDiv.innerText = "🚨 FAKE NEWS DETECTED";
+        } else {
+            resultDiv.className = "real";
+            resultDiv.innerText = "✅ REAL NEWS";
+        }
+    });
+}
+</script>
+
+</body>
+</html>

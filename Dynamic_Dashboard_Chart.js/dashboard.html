@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ML Prediction Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 450px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 8px 20px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        canvas {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Spam Detection Dashboard</h2>
+
+    <input type="text" id="msg" placeholder="Enter message">
+    <br>
+    <button onclick="predict()">Predict</button>
+
+    <canvas id="chart"></canvas>
+</div>
+
+<script>
+let spamCount = 0;
+let hamCount = 0;
+
+const ctx = document.getElementById('chart').getContext('2d');
+
+const chart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Spam', 'Ham'],
+        datasets: [{
+            label: 'Prediction Count',
+            data: [spamCount, hamCount]
+        }]
+    }
+});
+
+function predict() {
+    let text = document.getElementById("msg").value;
+
+    fetch("http://127.0.0.1:5000/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: text })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.prediction === "spam") {
+            spamCount++;
+        } else {
+            hamCount++;
+        }
+
+        chart.data.datasets[0].data = [spamCount, hamCount];
+        chart.update();
+    });
+}
+</script>
+
+</body>
+</html>

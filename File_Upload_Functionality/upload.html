@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>File Upload – Spam Detection</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #667eea, #764ba2);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: white;
+    width: 420px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    text-align: center;
+    animation: fadeIn 1s ease;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+input[type="file"] {
+    margin: 15px 0;
+}
+
+button {
+    padding: 10px 25px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #4338ca;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 6px;
+    display: none;
+}
+
+.spam {
+    background: #ffe4e6;
+    color: #9f1239;
+    animation: shake 0.4s;
+}
+
+.ham {
+    background: #e6fffa;
+    color: #065f46;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Upload Text File</h2>
+    <p>Upload a .txt file to check spam</p>
+
+    <input type="file" id="fileInput" accept=".txt">
+    <br>
+    <button onclick="uploadFile()">Upload & Predict</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function uploadFile() {
+    let file = document.getElementById("fileInput").files[0];
+    let resultDiv = document.getElementById("result");
+
+    if (!file) {
+        alert("Please select a file");
+        return;
+    }
+
+    let formData = new FormData();
+    formData.append("file", file);
+
+    fetch("http://127.0.0.1:5000/upload", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        resultDiv.style.display = "block";
+
+        if (data.prediction === "spam") {
+            resultDiv.className = "spam";
+            resultDiv.innerText = "🚨 SPAM FILE DETECTED";
+        } else {
+            resultDiv.className = "ham";
+            resultDiv.innerText = "✅ HAM (Normal File)";
+        }
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Responsive Registration Form</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="container">
+<section class="form-area" aria-labelledby="signup-heading">
+<div class="brand">
+<div class="logo">RG</div>
+<div>
+<h1 id="signup-heading">Create your account</h1>
+<p class="lead">Fast, secure and responsive — join in seconds.</p>
+</div>
+</div>
+
+
+<form id="regForm" novalidate>
+<div class="field">
+<label for="fullName">Full name *</label>
+<input id="fullName" name="fullName" type="text" autocomplete="name" required placeholder="John Doe">
+<div class="error" id="err-fullName" aria-live="polite"></div>
+</div>
+
+
+<div class="field">
+<label for="email">Email address *</label>
+<input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+<div class="error" id="err-email" aria-live="polite"></div>
+</div>
+
+
+<div class="field">
+<label for="password">Password *</label>
+<input id="password" name="password" type="password" required minlength="8" placeholder="At least 8 characters">
+<div class="error" id="err-password" aria-live="polite"></div>
+</div>
+
+
+<div class="field">
+<label for="confirm">Confirm password *</label>
+<input id="confirm" name="confirm" type="password" required placeholder="Retype password">
+<div class="error" id="err-confirm" aria-live="polite"></div>
+</div>
+
+
+<div class="field">
+<label for="phone">Phone</label>
+<input id="phone" name="phone" type="tel" inputmode="tel" placeholder="+91 98765 43210">
+<div class="error" id="err-phone" aria-live="polite"></div>
+</div>
+
+
+<div class="field">
+<label for="dob">Date of birth</label>
+<input id="dob" name="dob" type="date" max="9999-12-31" aria-describedby="dobHelp">
+<div class="helper" id="dobHelp">You must be at least 13 years old.</div>
+<div class="error" id="err-dob" aria-live="polite"></div>
+</div>
+
+
+<div class="field">
+<label for="country">Country</label>
+<select id="country" name="country">
+<option value="">Select country</option>
+<option>India</option>
+<option>United States</option>
+<option>Australia</option>
+<option>Other</option>
+</select>
+</div>
+
+
+<div class="field terms">
+<label><input id="terms" name="terms" type="checkbox"> I agree to the Terms of Service *</label>
+<div class="error" id="err-terms" aria-live="polite"></div>
+</div>
+
+
+<div class="actions">
+<button type="submit" class="primary">Create account</button>
+<button type="button" class="ghost" id="btnReset">Reset</button>
+</div>
+
+
+<div id="result" class="result" aria-live="polite"></div>
+</form>
+</section>
+
+
+<aside class="right" aria-hidden="false">
+<h2>Why join?</h2>
+<p>Access exclusive features, secure storage, and personalized content. Our forms are accessible and mobile-friendly.</p>
+<ul>
+<li class="note">Validated input with clear error messages.</li>
+<li class="note">Responsive layout that works on phones and desktops.</li>
+<li class="note">Accessible markup (labels, aria attributes).</li>
+</ul>
+<p class="note">Tip: Use a strong, unique password and enable 2FA after signup.</p>
+</aside>
+</main>
+
+
+<script src="script.js"></script>
+</body>
+</html>
